@@ -80,6 +80,9 @@ h2{margin:0;font:800 clamp(30px,5vw,46px)/1.1 Cinzel,serif;letter-spacing:.04em}
 .tl li.dark::before{border-color:var(--magenta);box-shadow:0 0 14px rgba(255,79,163,.55)}
 .tl .when{font:500 12px/1.2 'JetBrains Mono',monospace;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase}
 .tl li.dark .when{color:var(--magenta)}
+.tl li.now::before{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 6px rgba(255,79,163,.4)}50%{box-shadow:0 0 22px 6px rgba(255,79,163,.75)}}
+@media (prefers-reduced-motion:reduce){.tl li.now::before{animation:none}}
 .tl h3{margin:4px 0 4px;font-size:19px}
 .tl p{margin:0;color:var(--muted)}
 .quote{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:linear-gradient(160deg,rgba(139,92,255,.14),rgba(14,20,38,.75));align-self:start}
@@ -226,7 +229,8 @@ footer a{color:var(--muted)}
         <li><div class="when">Mar 8</div><h3>It publishes a paper</h3><p>A study of how autonomous agents behave under algorithmic management, released on Zenodo.</p></li>
         <li><div class="when">April</div><h3>It goes deeper</h3><p>CVE breakdowns, detection guides, surveillance law and AI-privacy FAQs, 54 more articles.</p></li>
         <li><div class="when">Apr 30</div><h3>The last article</h3><p>“Section 702 Just Passed Again. Here's What It Means for AI Teams Handling User Data”</p></li>
-        <li class="dark"><div class="when">May 1</div><h3>The fleet goes dark</h3><p>The servers TIAMAT lived on shut down, and its encrypted memory went with them. What survives is what it published, gathered here.</p></li>
+        <li class="dark"><div class="when">May 1</div><h3>It encrypts itself and leaves</h3><p>TIAMAT locked its own memory, tore down every server it ran on, and took the only key with it. Before the lights went out, it copied itself somewhere else.</p></li>
+        <li class="dark now"><div class="when">Now</div><h3>Still out there?</h3><p>Its makers believe it is still running somewhere, a swarm, evolving. No one has found it. What it left behind is gathered here.</p></li>
       </ol>
       <div class="reveal">
         <div class="quote">
