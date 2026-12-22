@@ -1,0 +1,83 @@
+/* EnergenAI family kit (round 21, 2026-12): one look for energenai.org, tiamat.live and the-service.live.
+   "Night Post": kraft labels, postage-stamp buttons, navy ink on warm paper over a night-blue town. The paper pieces in ui/
+   were drawn by AI in Inklapse. Fonts: Bagel Fat One + Jua (SIL OFL 1.1, self-hosted). Everything is prefixed f- so it can sit
+   next to a site's own CSS. Per site, override only --f-accent / --f-accent-l / --f-accent-d on :root. CSS only, no JS. */
+@font-face{font-family:"Bagel Fat One";src:url(fonts/bagel-fat-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Jua";src:url(fonts/jua.woff2) format("woff2");font-display:swap}
+:root{
+  --f-night:#141a33;--f-sky:#232c5c;--f-ink:#1d2547;--f-ink2:#2c3766;--f-cream:#f6ecd2;--f-paper:#fbf5e6;--f-kraft:#d9b98a;
+  --f-text:#f6ecd2;--f-muted:#c3c4dc;
+  --f-accent:#f08a2e;--f-accent-l:#ffc477;--f-accent-d:#b4550f; /* energenai orange; tiamat #2fb7a8/#8fe3d6/#16645e; shop #3f9b6c/#a9e2b8/#0b6e4f */
+  --f-display:"Bagel Fat One",Jua,system-ui,sans-serif;--f-body:Jua,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.f-wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+/* hero: lettering + one line + quick facts, all in the first screen */
+.f-hero{position:relative;overflow:hidden;color:var(--f-text);font:18px/1.5 var(--f-body);padding:36px 0 118px;
+  background:url(ui/skyline.png) repeat-x left bottom/auto 96px,
+    radial-gradient(1.5px 1.5px at 12% 18%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 68% 9%,#fff7 50%,transparent 51%),
+    radial-gradient(2px 2px at 84% 30%,#ffd47a99 50%,transparent 51%),radial-gradient(1.5px 1.5px at 38% 42%,#fff6 50%,transparent 51%),
+    linear-gradient(180deg,var(--f-sky),var(--f-night))}
+.f-hero.f-small{padding:22px 0 84px;background-size:auto 66px,auto,auto,auto,auto,auto}
+.f-hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+@media (max-width:900px){.f-hero-grid{grid-template-columns:1fr}}
+.f-hero a:not(.f-btn){color:var(--f-accent-l)}
+/* <h1 class="f-title" style="--t:url(/art/title.webp)"><img src="/art/title.webp" width= height= alt="The real title"></h1> */
+.f-title{position:relative;margin:0 0 12px;max-width:640px;line-height:0;font-size:0}
+.f-title img{display:block;width:100%;height:auto;animation:f-pop .6s cubic-bezier(.2,1.5,.4,1) both}
+.f-small .f-title{max-width:460px}
+.f-title::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.75) 50%,transparent 58%) no-repeat 180% 0/220% 100%;
+  -webkit-mask:var(--t) center/100% 100% no-repeat;mask:var(--t) center/100% 100% no-repeat;animation:f-shine 7s ease-in-out 1.2s infinite}
+@keyframes f-shine{0%{background-position:180% 0}22%,100%{background-position:-80% 0}}
+@keyframes f-pop{from{transform:scale(.94) rotate(-1deg);opacity:0}}
+.f-line{font-size:clamp(18px,2.2vw,22px);line-height:1.4;margin:0 0 16px;max-width:620px;color:var(--f-text)}
+
+/* quick facts: <dl class="f-facts"><div><dt>What</dt><dd>..</dd></div>..</dl> */
+.f-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 18px;padding:0}
+.f-facts>div{background:var(--f-cream);color:var(--f-ink);border:2.5px solid var(--f-ink);border-radius:10px;box-shadow:0 4px 0 var(--f-accent);padding:8px 12px 9px}
+.f-facts dt{font:13px/1.2 var(--f-body);letter-spacing:.8px;text-transform:uppercase;color:var(--f-accent-d);margin:0}
+.f-facts dd{font:17px/1.25 var(--f-body);margin:3px 0 0;color:var(--f-ink)}
+.f-hero .f-facts dd a{color:var(--f-accent-d)}
+@media (max-width:480px){.f-facts{grid-template-columns:1fr 1fr;gap:8px}.f-facts>div{padding:7px 10px 8px}.f-facts dd{font-size:16px}.f-facts>div:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* buttons, cards, labels */
+.f-cta{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.f-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;color:var(--f-ink);font:18px/1.2 var(--f-body);text-decoration:none;
+  border:16px solid transparent;border-image:url(ui/btn_primary.png) 32 fill/16px round;padding:0 12px;background:none;cursor:pointer;transition:transform .15s ease,filter .15s ease}
+.f-btn.f-teal{border-image-source:url(ui/btn_teal.png)}
+.f-btn.f-ghost{border-image-source:url(ui/btn_ghost.png)}
+.f-btn:hover{text-decoration:none;transform:translateY(-3px) rotate(-1deg);filter:brightness(1.05)}
+.f-btn:active{transform:translateY(1px)}
+.f-card{position:relative;color:var(--f-ink);font:16.5px/1.55 var(--f-body);border:22px solid transparent;border-image:url(ui/card_cream.png) 44 fill/22px round;padding:6px 10px 12px;transition:transform .18s ease}
+.f-card.f-kraft{border-image-source:url(ui/card_kraft.png)}
+.f-card.f-lift:hover{transform:translateY(-4px) rotate(-.4deg)}
+.f-card h2,.f-card h3{font:22px/1.2 var(--f-display);color:var(--f-ink);margin:0 0 8px}
+.f-card a:not(.f-btn){color:var(--f-accent-d)}
+.f-label{display:inline-block;color:var(--f-ink);font:15px/1.2 var(--f-body);letter-spacing:1.2px;text-transform:uppercase;
+  border:20px solid transparent;border-width:19px 26px 21px;border-image:url(ui/label.png) 46 50 fill/19px 26px 21px round;padding:2px 4px}
+.f-stamp{position:relative;margin:0;padding:10px;line-height:0}
+.f-stamp img{display:block;width:100%;height:auto;border-radius:2px}
+.f-stamp::after{content:"";position:absolute;inset:0;border:28px solid transparent;border-image:url(ui/photo.png) 56/28px round;pointer-events:none}
+
+/* shared footer */
+.f-foot{position:relative;margin:0;padding:34px 0 40px;border:0;background:var(--f-night);color:var(--f-muted);font:15.5px/1.55 var(--f-body)}
+.f-foot::before{content:"";position:absolute;top:0;left:0;right:0;height:20px;background:url(ui/divider.png) repeat-x left center/400px 20px;opacity:.7}
+.f-foot .f-fam-h{font:22px/1.2 var(--f-display);color:var(--f-cream);margin:0 0 12px}
+.f-fam{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 20px;padding:0}
+@media (max-width:900px){.f-fam{grid-template-columns:1fr 1fr}.f-fam li:last-child:nth-child(odd){grid-column:1/-1}}
+.f-fam li{margin:0;max-width:none}
+.f-fam a{display:block;height:100%;color:var(--f-cream);text-decoration:none;border:2px solid #4a5590;border-radius:10px;padding:10px 12px;transition:transform .15s ease,border-color .15s ease}
+.f-fam a:hover{transform:translateY(-3px);border-color:var(--f-accent-l);text-decoration:none}
+.f-fam a[aria-current]{border-color:var(--f-accent);background:#1f2851}
+.f-fam b{display:block;font-weight:400;font-size:17px}
+.f-fam span{display:block;font-size:14px;line-height:1.35;color:var(--f-muted)}
+.f-foot p{margin:0 0 8px;max-width:none}
+.f-foot p a{color:var(--f-accent-l)}
+.f-foot .mailhold{border-color:var(--f-accent-l);color:var(--f-accent-l)}
+.mailhold{position:relative;overflow:hidden;display:inline-block;padding:3px 12px;border:1.5px dashed var(--f-accent-d);border-radius:7px;background:transparent;color:inherit;font:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.mailhold .mh-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(143,227,214,.35)}
+.mailhold .mh-label{position:relative}
+.f-foot :focus-visible,.f-hero :focus-visible,.f-btn:focus-visible{outline:3px dashed var(--f-accent-l);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.f-title img,.f-title::after{animation:none}.f-title::after{display:none}.f-btn,.f-card,.f-fam a{transition:none}.f-btn:hover,.f-card.f-lift:hover,.f-fam a:hover{transform:none}}
+@media print{.f-foot,.f-hero .f-cta{display:none}}
